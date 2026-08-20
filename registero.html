@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Behance Clone - Регистрация (Color Edition)</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-dark: #0f0c20;
+            --glass-bg: rgba(30, 20, 50, 0.6);
+            --glass-border: rgba(255, 255, 255, 0.1);
+            --text-main: #ffffff;
+            --text-muted: #aeb4c8;
+            --accent-1: #ff007a; /* Rosa vibrante */
+            --accent-2: #7000ff; /* Púrpura brillante */
+            --accent-3: #00f0ff; /* Cian */
+            --radius-lg: 24px;
+            --radius-md: 16px;
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* --- Esferas de luz animadas en el fondo --- */
+        .color-blob {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(100px);
+            z-index: -1;
+            animation: float 10s infinite alternate ease-in-out;
+        }
+        .blob-1 {
+            width: 400px; height: 400px;
+            background: var(--accent-1);
+            top: -100px; left: -100px;
+            opacity: 0.4;
+        }
+        .blob-2 {
+            width: 500px; height: 500px;
+            background: var(--accent-2);
+            bottom: -150px; right: 10%;
+            opacity: 0.5;
+            animation-delay: -3s;
+        }
+        .blob-3 {
+            width: 300px; height: 300px;
+            background: var(--accent-3);
+            top: 40%; left: 40%;
+            opacity: 0.3;
+            animation-delay: -5s;
+        }
+
+        @keyframes float {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(30px, 50px) scale(1.1); }
+        }
+
+        /* --- Шапка (Header) --- */
+        header {
+            background-color: rgba(15, 12, 32, 0.5);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--glass-border);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            padding: 0 40px;
+            height: 70px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+            color: #fff;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .logo span {
+            background: linear-gradient(90deg, var(--accent-3), var(--accent-1));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+
+        nav a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: var(--transition);
+        }
+
+        nav a:hover {
+            color: var(--accent-3);
+        }
+
+        /* --- Contenedor Principal (Split Screen) --- */
+        main {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 40px;
+            gap: 40px;
+            max-width: 1400px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        /* Lado Izquierdo: Formulario de Cristal */
+        .auth-section {
+            flex: 1;
+            max-width: 500px;
+            width: 100%;
+        }
+
+        .auth-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--radius-lg);
+            padding: 50px 40px;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.5);
+        }
+
+        .auth-header {
+            margin-bottom: 35px;
+        }
+
+        .auth-header h1 {
+            font-size: 2.2rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+            background: linear-gradient(135deg, #fff, #d0c2e2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .auth-header p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+            position: relative;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 14px 18px;
+            background: rgba(0, 0, 0, 0.2);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--radius-md);
+            color: #fff;
+            font-size: 1rem;
+            font-family: 'Inter', sans-serif;
+            transition: var(--transition);
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--accent-3);
+            background: rgba(0, 0, 0, 0.4);
+            box-shadow: 0 0 15px rgba(0, 240, 255, 0.2);
+        }
+
+        .btn-gradient {
+            width: 100%;
+            padding: 15px;
+            border-radius: var(--radius-md);
+            border: none;
+            font-size: 1rem;
+            font-weight: 700;
+            color: #fff;
+            cursor: pointer;
+            background: linear-gradient(45deg, var(--accent-1), var(--accent-2));
+            background-size: 200% auto;
+            transition: 0.5s;
+            margin-top: 10px;
+            box-shadow: 0 10px 20px rgba(112, 0, 255, 0.3);
+        }
+
+        .btn-gradient:hover {
+            background-position: right center;
+            box-shadow: 0 10px 30px rgba(255, 0, 122, 0.5);
+            transform: translateY(-2px);
+        }
+
+        .auth-footer {
+            text-align: center;
+            margin-top: 30px;
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+        .auth-footer a {
+            color: var(--accent-3);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        /* Lado Derecho: Ilustración Creativa */
+        .illustration-section {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+        }
+
+        .illustration-wrapper {
+            width: 100%;
+            max-width: 500px;
+            animation: float 6s infinite alternate ease-in-out;
+        }
+
+        .illustration-text {
+            margin-top: 30px;
+            font-size: 1.8rem;
+            font-weight: 700;
+            background: linear-gradient(90deg, #fff, var(--text-muted));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Responsive */
+        @media (max-width: 992px) {
+            main {
+                flex-direction: column;
+            }
+            .illustration-section {
+                display: none; /* Ocultar el dibujo en móviles para ahorrar espacio */
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Bolas de colores animadas en el fondo -->
+    <div class="color-blob blob-1"></div>
+    <div class="color-blob blob-2"></div>
+    <div class="color-blob blob-3"></div>
+
+    <header>
+        <a href="index.html" class="logo">Behan<span>ce</span></a>
+        <nav>
+            <ul>
+                <li><a href="index.html">Обзор</a></li>
+                <li><a href="curated.html">Курируемое</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Lado del Formulario -->
+        <div class="auth-section">
+            <div class="auth-card">
+                <div class="auth-header">
+                    <h1>Начни творить</h1>
+                    <p>Присоединяйся к тысячам креативных умов</p>
+                </div>
+                
+                <form id="register-form">
+                    <div class="form-group">
+                        <label for="name">Ваше имя</label>
+                        <input type="text" id="name" class="form-control" placeholder="Например: Arlan Yeszhanov" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Электронная почта</label>
+                        <input type="email" id="email" class="form-control" placeholder="mail@example.com" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="password">Пароль</label>
+                        <input type="password" id="password" class="form-control" placeholder="••••••••" required>
+                    </div>
+
+                    <button type="submit" class="btn-gradient">Создать аккаунт</button>
+                </form>
+
+                <div class="auth-footer">
+                    Уже есть аккаунт? <a href="#">Войти здесь</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Lado de la Ilustración (SVG Vectorial) -->
+        <div class="illustration-section">
+            <div class="illustration-wrapper">
+                <!-- SVG Dibujo Abstracto Creativo -->
+                <svg viewBox="0 0 500 500" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <linearGradient id="grad1" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" style="stop-color:#ff007a;stop-opacity:1" />
+                            <stop offset="100%" style="stop-color:#7000ff;stop-opacity:1" />
+                        </linearGradient>
+                        <linearGradient id="grad2" x1="100%" y1="0%" x2="0%" y2="100%">
+                            <stop offset="0%" style="stop-color:#00f0ff;stop-opacity:1" />
+                            <stop offset="100%" style="stop-color:#7000ff;stop-opacity:0.8" />
+                        </linearGradient>
+                        <filter id="glow">
+                            <feGaussianBlur stdDeviation="8" result="coloredBlur"/>
+                            <feMerge>
+                                <feMergeNode in="coloredBlur"/>
+                                <feMergeNode in="SourceGraphic"/>
+                            </feMerge>
+                        </filter>
+                    </defs>
+                    
+                    <!-- Elementos flotantes -->
+                    <circle cx="250" cy="250" r="150" fill="url(#grad1)" filter="url(#glow)" opacity="0.8"/>
+                    <rect x="180" y="150" width="140" height="200" rx="20" fill="url(#grad2)" transform="rotate(25 250 250)" filter="url(#glow)"/>
+                    <polygon points="250,50 300,150 200,150" fill="#ffffff" opacity="0.5" transform="rotate(-15 250 100)"/>
+                    <circle cx="120" cy="380" r="40" fill="url(#grad2)"/>
+                    <circle cx="400" cy="120" r="25" fill="url(#grad1)"/>
+                    
+                    <!-- Simulación de interfaz UI 3D -->
+                    <rect x="220" y="200" width="100" height="15" rx="5" fill="#ffffff" opacity="0.9"/>
+                    <rect x="220" y="230" width="70" height="15" rx="5" fill="#ffffff" opacity="0.6"/>
+                    <rect x="220" y="260" width="120" height="15" rx="5" fill="#ffffff" opacity="0.6"/>
+                </svg>
+            </div>
+            <div class="illustration-text">
+                Вдохновение без границ
+            </div>
+        </div>
+    </main>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const registerForm = document.getElementById("register-form");
+
+            if (registerForm) {
+                registerForm.addEventListener("submit", (e) => {
+                    e.preventDefault();
+
+                    const name = document.getElementById("name").value;
+                    const email = document.getElementById("email").value;
+                    const password = document.getElementById("password").value;
+
+                    const newUser = {
+                        id: Date.now(),
+                        name: name,
+                        email: email,
+                        password: password,
+                        createdAt: new Date().toISOString().split('T')[0]
+                    };
+
+                    let users = JSON.parse(localStorage.getItem("users_db")) || [];
+
+                    const userExists = users.some(user => user.email === email);
+                    if (userExists) {
+                        alert("Ошибка: Пользователь с таким email уже зарегистрирован!");
+                        return;
+                    }
+
+                    users.push(newUser);
+                    localStorage.setItem("users_db", JSON.stringify(users));
+
+                    console.log("Пользователь добавлен:", newUser);
+                    alert(`Отлично, ${name}! Аккаунт успешно создан.`);
+                    
+                    registerForm.reset();
+                });
+            }
+        });
+    </script>
+</body>
+</html>

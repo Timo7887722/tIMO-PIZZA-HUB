@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Behance Clone - Курируемое (Color Edition)</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-dark: #0f0c20;
+            --glass-bg: rgba(30, 20, 50, 0.6);
+            --glass-border: rgba(255, 255, 255, 0.1);
+            --text-main: #ffffff;
+            --text-muted: #aeb4c8;
+            --accent-1: #ff007a;
+            --accent-2: #7000ff;
+            --accent-3: #00f0ff;
+            --radius-lg: 24px;
+            --radius-md: 16px;
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* --- Esferas de luz animadas en el fondo --- */
+        .color-blob {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(120px);
+            z-index: -1;
+            animation: float 10s infinite alternate ease-in-out;
+        }
+        .blob-1 {
+            width: 450px; height: 450px;
+            background: var(--accent-1);
+            top: -100px; left: -100px;
+            opacity: 0.35;
+        }
+        .blob-2 {
+            width: 550px; height: 550px;
+            background: var(--accent-2);
+            top: 40%; right: -150px;
+            opacity: 0.4;
+            animation-delay: -3s;
+        }
+        .blob-3 {
+            width: 350px; height: 350px;
+            background: var(--accent-3);
+            bottom: -50px; left: 20%;
+            opacity: 0.25;
+            animation-delay: -5s;
+        }
+
+        @keyframes float {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(30px, 50px) scale(1.1); }
+        }
+
+        /* --- Шапка (Header) --- */
+        header {
+            background-color: rgba(15, 12, 32, 0.6);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--glass-border);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            padding: 0 40px;
+            height: 70px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+            color: #fff;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .logo span {
+            background: linear-gradient(90deg, var(--accent-3), var(--accent-1));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+            align-items: center;
+        }
+
+        nav a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: var(--transition);
+        }
+
+        nav a:hover, nav a.active {
+            color: var(--accent-3);
+        }
+
+        .btn-nav-register {
+            background: linear-gradient(45deg, var(--accent-1), var(--accent-2));
+            padding: 8px 20px;
+            border-radius: var(--radius-md);
+            color: #fff !important;
+            font-weight: 600;
+            box-shadow: 0 4px 15px rgba(112, 0, 255, 0.3);
+        }
+        .btn-nav-register:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(255, 0, 122, 0.4);
+        }
+
+        /* --- Contenedor Principal --- */
+        main {
+            flex: 1;
+            max-width: 1400px;
+            margin: 0 auto;
+            width: 100%;
+            padding: 40px;
+        }
+
+        /* Seccion Hero Banner */
+        .hero-banner {
+            text-align: center;
+            margin-bottom: 50px;
+            padding: 40px 20px;
+        }
+
+        .hero-banner h1 {
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+            background: linear-gradient(135deg, #fff, #d0c2e2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-banner p {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Grid de Proyectos */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 30px;
+        }
+
+        .project-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(15px);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .project-card:hover {
+            transform: translateY(-8px);
+            border-color: rgba(255, 255, 255, 0.25);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+        }
+
+        .project-image {
+            width: 100%;
+            height: 220px;
+            background-size: cover;
+            background-position: center;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-size: 1.2rem;
+            font-weight: 600;
+        }
+
+        .project-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: rgba(15, 12, 32, 0.7);
+            backdrop-filter: blur(8px);
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: var(--accent-3);
+            border: 1px solid var(--glass-border);
+        }
+
+        .project-info {
+            padding: 25px;
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+            justify-content: space-between;
+        }
+
+        .project-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: #fff;
+        }
+
+        .project-author {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-top: 20px;
+            padding-top: 15px;
+            border-top: 1px solid var(--glass-border);
+        }
+
+        .author-avatar {
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            background: linear-gradient(45deg, var(--accent-1), var(--accent-3));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 0.85rem;
+            color: #fff;
+        }
+
+        .author-name {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+
+        .project-stats {
+            display: flex;
+            gap: 15px;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        .project-stats span {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        /* Footer */
+        footer {
+            border-top: 1px solid var(--glass-border);
+            text-align: center;
+            padding: 30px;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            background-color: rgba(15, 12, 32, 0.4);
+            margin-top: 60px;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            header { padding: 0 20px; }
+            main { padding: 20px; }
+            .hero-banner h1 { font-size: 2.2rem; }
+            .projects-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Bolas de colores animadas en el fondo -->
+    <div class="color-blob blob-1"></div>
+    <div class="color-blob blob-2"></div>
+    <div class="color-blob blob-3"></div>
+
+    <header>
+        <a href="index.html" class="logo">Behan<span>ce</span></a>
+        <nav>
+            <ul>
+                <li><a href="index.html">Обзор</a></li>
+                <li><a href="curated.html" class="active">Курируемое</a></li>
+                <li><a href="registero.html" class="btn-nav-register">Регистрация</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero-banner">
+            <h1>Курируемые коллекции</h1>
+            <p>Лучшие проекты, отобранные нашей экспертной редакцией за выдающийся дизайн и подачу.</p>
+        </section>
+
+        <!-- Grid de Proyectos -->
+        <div class="projects-grid">
+            <!-- Proyecto 1 -->
+            <a href="project.html" class="project-card">
+                <div class="project-image" style="background: linear-gradient(135deg, #7000ff, #ff007a);">
+                    <span class="project-badge">Editorial</span>
+                </div>
+                <div class="project-info">
+                    <div>
+                        <h3 class="project-title">Neo Brutalism Editorial</h3>
+                        <p style="color: var(--text-muted); font-size: 0.9rem;">Смелый и выразительный редакционный дизайн с неоновыми акцентами.</p>
+                    </div>
+                    <div class="project-author">
+                        <div class="author-avatar" style="background: linear-gradient(45deg, #ff007a, #7000ff);">КВ</div>
+                        <div style="flex: 1;">
+                            <div class="author-name">Кристина Вагнер</div>
+                        </div>
+                        <div class="project-stats">
+                            <span>❤️ 3.8k</span>
+                            <span>👁️ 15.1k</span>
+                        </div>
+                    </div>
+                </div>
+            </a>
+
+            <!-- Proyecto 2 -->
+            <a href="project.html" class="project-card">
+                <div class="project-image" style="background: linear-gradient(135deg, #00f0ff, #7000ff);">
+                    <span class="project-badge">Spatial UI</span>
+                </div>
+                <div class="project-info">
+                    <div>
+                        <h3 class="project-title">Spatial UI Glassmorphism</h3>
+                        <p style="color: var(--text-muted); font-size: 0.9rem;">Интерфейсы пространственных вычислений в едином стиле интерфейса.</p>
+                    </div>
+                    <div class="project-author">
+                        <div class="author-avatar" style="background: linear-gradient(45deg, #00f0ff, #7000ff);">ДО</div>
+                        <div style="flex: 1;">
+                            <div class="author-name">Дмитрий Огнев</div>
+                        </div>
+                        <div class="project-stats">
+                            <span>❤️ 4.5k</span>
+                            <span>👁️ 21.0k</span>
+                        </div>
+                    </div>
+                </div>
+            </a>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Behance Clone. Вдохновение без границ.</p>
+    </footer>
+</body>
+</html>

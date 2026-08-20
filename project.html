@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Casino Royale - Игровые автоматы</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: radial-gradient(circle, #1a0033 0%, #0d001a 100%);
+            color: #fff;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .casino-container {
+            background: #160026;
+            border: 3px solid #ffcc00;
+            border-radius: 20px;
+            padding: 30px;
+            max-width: 500px;
+            width: 100%;
+            box-shadow: 0 0 30px rgba(255, 204, 0, 0.4), inset 0 0 15px rgba(255, 204, 0, 0.2);
+            text-align: center;
+        }
+
+        h1 {
+            color: #ffcc00;
+            font-size: 28px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 20px;
+            text-shadow: 0 0 10px rgba(255, 204, 0, 0.6);
+        }
+
+        .balance-board {
+            background: #26004d;
+            border: 2px solid #ff0055;
+            border-radius: 10px;
+            padding: 12px;
+            font-size: 20px;
+            margin-bottom: 25px;
+            box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.5);
+        }
+
+        .balance-board span {
+            color: #00ffcc;
+            font-weight: bold;
+        }
+
+        .slots-window {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            background: #0a0012;
+            border: 4px inset #ffcc00;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 25px;
+        }
+
+        .reel {
+            background: #fff;
+            color: #000;
+            font-size: 48px;
+            width: 90px;
+            height: 100px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 8px;
+            box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.6);
+            transition: transform 0.1s ease;
+        }
+
+        .controls {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .bet-control {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+            font-size: 16px;
+        }
+
+        .bet-control input {
+            background: #0d001a;
+            border: 2px solid #ffcc00;
+            color: #fff;
+            padding: 8px;
+            width: 80px;
+            border-radius: 6px;
+            text-align: center;
+            font-size: 18px;
+        }
+
+        .spin-btn {
+            background: linear-gradient(135deg, #ffcc00 0%, #ff6600 100%);
+            color: #000;
+            border: none;
+            padding: 15px;
+            font-size: 20px;
+            font-weight: bold;
+            text-transform: uppercase;
+            border-radius: 10px;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(255, 102, 0, 0.4);
+            transition: 0.2s;
+        }
+
+        .spin-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 7px 20px rgba(255, 102, 0, 0.6);
+        }
+
+        .spin-btn:active {
+            transform: translateY(1px);
+        }
+
+        .spin-btn:disabled {
+            background: #555;
+            color: #888;
+            cursor: not-allowed;
+            box-shadow: none;
+            transform: none;
+        }
+
+        .message {
+            margin-top: 20px;
+            font-size: 18px;
+            min-height: 27px;
+            font-weight: bold;
+        }
+
+        .win {
+            color: #00ffcc;
+            text-shadow: 0 0 8px rgba(0, 255, 204, 0.6);
+        }
+
+        .loss {
+            color: #ff0055;
+            text-shadow: 0 0 8px rgba(255, 0, 85, 0.6);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="casino-container">
+        <h1>🎰 Lucky Slots</h1>
+        
+        <div class="balance-board">
+            Баланс: <span id="balance">1000</span> монет
+        </div>
+
+        <div class="slots-window">
+            <div class="reel" id="reel1">🍒</div>
+            <div class="reel" id="reel2">🍋</div>
+            <div class="reel" id="reel3">🔔</div>
+        </div>
+
+        <div class="controls">
+            <div class="bet-control">
+                <label for="bet">Ставка:</label>
+                <input type="number" id="bet" value="50" min="10" max="1000">
+            </div>
+            <button class="spin-btn" id="spinBtn" onclick="spinSlots()">Крутить!</button>
+        </div>
+
+        <div class="message" id="message">Сделайте ставку и испытайте удачу!</div>
+    </div>
+
+    <script>
+        const symbols = ['🍒', '🍋', '🔔', '⭐', '💎', '7️⃣'];
+        let balance = 1000;
+
+        function spinSlots() {
+            const betInput = document.getElementById('bet');
+            const bet = parseInt(betInput.value);
+            const balanceDisplay = document.getElementById('balance');
+            const messageDisplay = document.getElementById('message');
+            const spinBtn = document.getElementById('spinBtn');
+
+            if (isNaN(bet) || bet <= 0) {
+                messageDisplay.className = "message loss";
+                messageDisplay.textContent = "Введите корректную ставку!";
+                return;
+            }
+
+            if (bet > balance) {
+                messageDisplay.className = "message loss";
+                messageDisplay.textContent = "Недостаточно монет на балансе!";
+                return;
+            }
+
+            balance -= bet;
+            balanceDisplay.textContent = balance;
+            spinBtn.disabled = true;
+            messageDisplay.textContent = "Крутим барабаны...";
+            messageDisplay.className = "message";
+
+            const r1 = document.getElementById('reel1');
+            const r2 = document.getElementById('reel2');
+            const r3 = document.getElementById('reel3');
+
+            let counter = 0;
+            const rollInterval = setInterval(() => {
+                r1.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+                r2.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+                r3.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+                counter++;
+
+                if (counter > 15) {
+                    clearInterval(rollInterval);
+
+                    const final1 = symbols[Math.floor(Math.random() * symbols.length)];
+                    const final2 = symbols[Math.floor(Math.random() * symbols.length)];
+                    const final3 = symbols[Math.floor(Math.random() * symbols.length)];
+
+                    r1.textContent = final1;
+                    r2.textContent = final2;
+                    r3.textContent = final3;
+
+                    if (final1 === final2 && final2 === final3) {
+                        let winMultiplier = 10;
+                        if (final1 === '7️⃣') winMultiplier = 50;
+                        if (final1 === '💎') winMultiplier = 25;
+
+                        const winAmount = bet * winMultiplier;
+                        balance += winAmount;
+                        balanceDisplay.textContent = balance;
+                        messageDisplay.className = "message win";
+                        messageDisplay.textContent = `Джекпот! Вы выиграли ${winAmount} монет! 🎉`;
+                    } else if (final1 === final2 || final2 === final3 || final1 === final3) {
+                        const winAmount = Math.floor(bet * 1.5);
+                        balance += winAmount;
+                        balanceDisplay.textContent = balance;
+                        messageDisplay.className = "message win";
+                        messageDisplay.textContent = `Малый выигрыш! +${winAmount} монет.`;
+                    } else {
+                        messageDisplay.className = "message loss";
+                        messageDisplay.textContent = "В этот раз не повезло. Попробуйте снова!";
+                    }
+
+                    spinBtn.disabled = false;
+
+                    if (balance <= 0) {
+                        messageDisplay.textContent = "У вас закончились монеты! Баланс пополнен на 500 монет.";
+                        balance = 500;
+                        balanceDisplay.textContent = balance;
+                    }
+                }
+            }, 100);
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Behance Clone - Вакансии</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-main: #3b1f5c;
+            --card-bg: #4a2c6d;
+            --surface: #56337c;
+            --text-main: #f3eff8;
+            --text-muted: #d0c2e2;
+            --accent: #9d75db;
+            --accent-hover: #b091e3;
+            --border: #684293;
+            --radius-lg: 24px;
+            --radius-md: 16px;
+            --transition: all 0.25s ease;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: 'Inter', sans-serif; background-color: var(--bg-main); color: var(--text-main); line-height: 1.5; min-height: 100vh; display: flex; flex-direction: column; }
+        header { background-color: rgba(59, 31, 92, 0.85); backdrop-filter: blur(10px); border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 100; padding: 0 40px; height: 70px; display: flex; align-items: center; justify-content: space-between; }
+        .logo { font-size: 1.4rem; font-weight: 700; color: #fff; text-decoration: none; }
+        .logo span { color: var(--accent); }
+        nav ul { display: flex; list-style: none; gap: 24px; align-items: center; }
+        nav a { color: var(--text-muted); text-decoration: none; font-weight: 500; font-size: 0.95rem; transition: var(--transition); }
+        nav a:hover, nav a.active { color: #fff; }
+        .nav-buttons { display: flex; gap: 12px; }
+        .btn { background-color: var(--card-bg); color: var(--text-main); border: 1px solid var(--border); padding: 8px 18px; border-radius: 20px; font-weight: 600; font-size: 0.9rem; cursor: pointer; text-decoration: none; transition: var(--transition); }
+        .btn:hover { background-color: var(--surface); border-color: var(--accent); }
+        .btn-primary { background-color: var(--accent); color: #261141; border: none; }
+        .btn-primary:hover { background-color: var(--accent-hover); }
+        main { max-width: 1000px; width: 100%; margin: 0 auto; padding: 40px 20px; flex: 1; }
+        .hero { text-align: center; margin-bottom: 50px; }
+        .hero h1 { font-size: 3rem; font-weight: 700; margin-bottom: 12px; color: #fff; }
+        .hero p { color: var(--text-muted); font-size: 1.2rem; max-width: 600px; margin: 0 auto; }
+        .jobs-list { display: flex; flex-direction: column; gap: 20px; }
+        .job-card { background-color: var(--card-bg); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 25px; display: flex; justify-content: space-between; align-items: center; transition: var(--transition); }
+        .job-card:hover { border-color: var(--accent); transform: translateY(-3px); }
+        .job-info h3 { color: #fff; font-size: 1.2rem; margin-bottom: 6px; }
+        .job-info p { color: var(--text-muted); font-size: 0.95rem; }
+        footer { background-color: #2e1747; border-top: 1px solid var(--border); text-align: center; padding: 30px; color: var(--text-muted); font-size: 0.9rem; margin-top: 80px; }
+    </style>
+</head>
+<body>
+    <header>
+        <a href="index.html" class="logo">Behan<span>ce</span> Purple</a>
+        <nav>
+            <ul>
+                <li><a href="index.html">Обзор</a></li>
+                <li><a href="curated.html">Курируемое</a></li>
+                <li><a href="jobs.html" class="active">Вакансии</a></li>
+            </ul>
+        </nav>
+        <div class="nav-buttons">
+            <a href="registero.html" class="btn">Войти</a>
+            <a href="registero.html" class="btn btn-primary">Регистрация</a>
+        </div>
+    </header>
+    <main>
+        <section class="hero">
+            <h1>Креативные вакансии</h1>
+            <p>Найдите работу своей мечты в ведущих дизайн-студиях и технологических компаниях мира.</p>
+        </section>
+        <div class="jobs-list">
+            <div class="job-card">
+                <div class="job-info">
+                    <h3>Senior Product Designer</h3>
+                    <p>Figma • Удаленно (США / Европа)</p>
+                </div>
+                <a href="#" class="btn btn-primary">Откликнуться</a>
+            </div>
+            <div class="job-card">
+                <div class="job-info">
+                    <h3>UX/UI Motion Designer</h3>
+                    <p>Apple • Купертино / Гибрид</p>
+                </div>
+                <a href="#" class="btn btn-primary">Откликнуться</a>
+            </div>
+            <div class="job-card">
+                <div class="job-info">
+                    <h3>Lead Brand Designer</h3>
+                    <p>Spotify • Стокгольм</p>
+                </div>
+                <a href="#" class="btn btn-primary">Откликнуться</a>
+            </div>
+        </div>
+    </main>
+    <footer><p>&copy; 2026 Behance Purple Clone.</p></footer>
+</body>
+</html>

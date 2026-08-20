@@ -1,0 +1,51 @@
+{
+  "users": [
+    {
+      "id": 1,
+      "name": "Александр Смирнов",
+      "email": "alex@example.com",
+      "createdAt": "2026-08-01"
+    },
+    {
+      "id": 2,
+      "name": "Елена Ким",
+      "email": "elena@example.com",
+      "createdAt": "2026-08-02"
+    },
+    {
+      "id": 3,
+      "name": "Максим Шарапов",
+      "email": "maxim@example.com",
+      "createdAt": "2026-08-05"
+    }
+  ],
+  "projects": [
+    {
+      "id": 1,
+      "title": "Cyberpunk Dashboard V2",
+      "author": "Александр Смирнов",
+      "category": "Абстрактный 3D UI",
+      "likes": 1400,
+      "views": 8200,
+      "gradient": "linear-gradient(135deg, #6c429c, #9d75db)"
+    },
+    {
+      "id": 2,
+      "title": "Lumina Coffee Identity",
+      "author": "Елена Ким",
+      "category": "Брендинг Кафе",
+      "likes": 950,
+      "views": 4100,
+      "gradient": "linear-gradient(135deg, #4f3075, #805aa6)"
+    },
+    {
+      "id": 3,
+      "title": "Zenith Meditation App",
+      "author": "Максим Шарапов",
+      "category": "Мобильное приложение",
+      "likes": 2200,
+      "views": 12500,
+      "gradient": "linear-gradient(135deg, #5b3485, #aa82e0)"
+    }
+  ]
+}
